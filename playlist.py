@@ -184,3 +184,28 @@ class Song:
             self.head = prev_node
             self.tail = old_head
             self.message = "Playlist reversed successfully."
+
+# Double linked playlist
+class DoubleLinkedPlaylist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+        self.size = 0
+        self.message = "Playlist is empty."
+
+    def _node_at(self, position):
+        node = self.head
+        index = 0
+        while index < position:
+            node = node.next
+            index += 1
+        return node
+
+    def _id_exists(self, song_id):
+        node = self.head
+        while node is not None:
+            if node.song.song_id == song_id:
+                return True
+            node = node.next
+        return False
