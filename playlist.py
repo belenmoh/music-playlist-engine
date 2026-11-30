@@ -136,3 +136,51 @@ class Song:
 
             self.message = "Song removed successfully."
             return True
+
+        def current_song(self):
+            if self.current is None:
+                self.message = "Playlist is empty."
+                return None
+            return self.current.song
+
+        def next_song(self):
+            if self.current is None:
+                self.message = "Playlist is empty."
+                return None
+            if self.current.next is None:
+                self.message = "End of playlist reached."
+                return self.current.song
+            self.current = self.current.next
+            self.message = "Moved to next song."
+            return self.current.song
+
+        def display_playlist(self):
+            songs = []
+            node = self.head
+            while node is not None:
+                songs.append(str(node.song))
+                node = node.next
+            return songs
+
+        def total_duration(self):
+            total = 0
+            node = self.head
+            while node is not None:
+                total += node.song.duration
+                node = node.next
+            return total
+
+        def reverse_playlist(self):
+            prev_node = None
+            node = self.head
+            old_head = self.head
+
+            while node is not None:
+                next_node = node.next
+                node.next = prev_node
+                prev_node = node
+                node = next_node
+
+            self.head = prev_node
+            self.tail = old_head
+            self.message = "Playlist reversed successfully."
