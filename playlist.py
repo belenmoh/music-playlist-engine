@@ -467,3 +467,28 @@ class CircularLinkedPlaylist:
         self.size -= 1
         self.message = "Song removed successfully."
         return True
+
+    def search_song(self, title):
+        found = []
+        node = self.head
+        count = 0
+        while count < self.size:
+            if node.song.title.lower() == title.lower():
+                found.append(node.song)
+            node = node.next
+            count += 1
+        self.message = f"Found {len(found)} song(s) with title '{title}'."
+        return found
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
+    def next_song(self):
+        if self.current is None:
+            self.message = "Playlist is empty."
+            return None
+        self.current = self.current.next
+        self.message = "Moved to next song."
+        return self.current.song
