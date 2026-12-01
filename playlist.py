@@ -209,3 +209,83 @@ class DoubleLinkedPlaylist:
                 return True
             node = node.next
         return False
+
+    def add_song(self, song):
+            return self.insert_song(self.size, song)
+    
+    def insert_song(self, position, song):
+        if type(position) is not int or position < 0 or position > self.size:
+            self.message = "Invalid position."
+            return False
+        if (not isinstance(song, Song) or type(song.duration) is not int or song.duration <=0):
+            self.message = "Invalid song."
+            return False
+        if self._id_exists(song.song_id):
+            self.message = "Song ID already exists."
+            return False
+    
+        new_node = DoubleNode(song)
+    
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+            self.current = new_node
+        elif position == 0:
+            new_node.next = self.head
+            self.head.prev = new_node
+            self.head = new_node
+        elif position == self.size:
+            new_node.prev = self.tail
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            prev_node = self._node_at(position - 1)
+            next_node = prev_node.next
+            new_node.prev = prev_node
+            new_node.next = next_node
+            prev_node.next = new_node
+            next_node.prev = new_node
+    
+        self.size += 1
+        self.message = "Song added successfully."
+        return True
+    
+    def remove_song(self, song_id):
+        node = self.head
+    
+        while node is not None and node.song.song_id != song_id:
+            node = node.next
+    
+        if node is None:
+            self.message = "Song not found."
+            return False
+        prev_node = node.prev
+        next_node = node.next
+    
+        if prev_node is None:
+            self.head = next_node
+        else:
+            prev_node.next = next_node
+    
+        if next_node is None:
+            self.tail = prev_node
+        else:
+            next_node.prev = prev_node
+    
+        if node is self.current:
+            if next_node is not None:
+                self.current = next_node
+            else:
+                self.current = prev_node
+    
+        node.prev = None
+        node.next = None
+        self.size -= 1
+    
+        if self.size == 0:
+            self.head = None
+            self.tail = None
+            self.current = None
+    
+        self.message = "Song removed successfully."
+        return True
