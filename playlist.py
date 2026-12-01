@@ -364,3 +364,30 @@ class DoubleLinkedPlaylist:
         self.head = self.tail
         self.tail = old_head
         self.message = "Playlist reversed successfully."
+
+# Circular linked playlist
+class CircularLinkedPlaylist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+        self.size = 0
+        self.message = "Playlist is empty."
+
+    def _node_at(self, position):
+        node = self.head
+        index = 0
+        while index < position:
+            node = node.next
+            index += 1
+        return node
+
+    def _id_exists(self, song_id):
+        node = self.head
+        count = 0
+        while count < self.size:
+            if node.song.song_id == song_id:
+                return True
+            node = node.next
+            count += 1
+        return False
