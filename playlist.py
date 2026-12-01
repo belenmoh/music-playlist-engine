@@ -492,3 +492,45 @@ class CircularLinkedPlaylist:
         self.current = self.current.next
         self.message = "Moved to next song."
         return self.current.song
+
+    def display_playlist(self):
+        songs = []
+        node = self.head
+        count = 0
+        while count < self.size:
+            songs.append(str(node.song))
+            node = node.next
+            count += 1
+        return songs
+
+    def total_duration(self):
+        total = 0
+        node = self.head
+        count = 0
+        while count < self.size:
+            total += node.song.duration
+            node = node.next
+            count += 1
+        return total
+
+    def reverse_playlist(self):
+        if self.size <= 1:
+            self.message = "Playlist reversed successfully."
+            return
+
+        prev_node = self.tail
+        node = self.head
+        count = 0
+
+        while count < self.size:
+            next_node = node.next
+            node.next = prev_node
+            prev_node = node
+            node = next_node
+            count += 1
+
+        old_head = self.head
+        self.head = self.tail
+        self.tail = old_head
+        self.tail.next = self.head
+        self.message = "Playlist reversed successfully"
