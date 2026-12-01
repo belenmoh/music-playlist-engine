@@ -336,3 +336,31 @@ class DoubleLinkedPlaylist:
         self.current = self.current.prev
         self.message = "Moved to previous song."
         return self.current.song
+
+    def display_playlist(self):
+            songs = []
+            node = self.head
+            while node is not None:
+                songs.append(str(node.song))
+                node = node.next
+            return songs
+    
+    def total_duration(self):
+        total = 0
+        node = self.head
+        while node is not None:
+            total += node.song.duration
+            node = node.next
+        return total
+    
+    def reverse_playlist(self):
+        node = self.head
+        while node is not None:
+            node.prev = node.next
+            node.next = node.prev
+            node.prev = node.next
+            
+        old_head = self.head
+        self.head = self.tail
+        self.tail = old_head
+        self.message = "Playlist reversed successfully."
