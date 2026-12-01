@@ -391,3 +391,79 @@ class CircularLinkedPlaylist:
             node = node.next
             count += 1
         return False
+
+    def add_song(self, song):
+        return self.insert_song(self.size, song)
+
+    def insert_song(self, position, song):
+        if type(position) is not int or position < 0 or position > self.size:
+            self.message = "Invalid position."
+            return False
+        if (not isinstance(song, Song) or type(song.duration) is not int or song.duration <=0):
+            self.message = "Invalid song."
+            return False
+        if self._id_exists(song.song_id):
+            self.message = "Song ID already exists."
+            return False
+
+        new_node = CircularNode(song)
+
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+            new_node.next = new_node
+            self.current = new_node
+        elif position == 0:
+            new_node.next = self.head
+            self.head = new_node
+            self.tail.next = new_node
+        elif position == self.size:
+            new_node.next = self.head
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            prev_node = self._node_at(position - 1)
+            new_node.next = prev_node.next
+            prev_node.next = new_node
+
+        self.size += 1
+        self.message = "Song added successfully."
+        return True
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            self.message = "Playlist is empty."
+            return False
+
+        prev_node = self.tail
+        node = self.head
+        count = 0
+
+        while count < self.size and node.song.song_id != song_id:
+            prev_node = node
+            node = node.next
+            count += 1
+
+        if count == self.size:
+            self.message = "Song not found."
+            return False
+        next_node = node.next
+
+        if self.size == 1:
+            self.head = None
+            self.tail = None
+            self.current = None
+        else:
+            prev_node.next = node.next
+            if node is self.head:
+                self.head = next_node
+            if node is self.tail:
+                self.tail = prev_node
+            self.tail.next = self.head
+            if node is self.current:
+                self.current = node.next
+
+        node.next = None
+        self.size -= 1
+        self.message = "Song removed successfully."
+        return True
