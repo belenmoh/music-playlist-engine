@@ -309,3 +309,30 @@ class DoubleLinkedPlaylist:
             node = node.next
         self.message = f"Found {len(found)} song(s) with title '{title}'."
         return found
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
+    def next_song(self):
+        if self.current is None:
+            self.message = "Playlist is empty."
+            return None
+        if self.current.next is None:
+            self.message = "End of playlist reached."
+            return self.current.song
+        self.current = self.current.next
+        self.message = "Moved to next song."
+        return self.current.song
+
+    def previous_song(self):
+        if self.current is None:
+            self.message = "Playlist is empty."
+            return None
+        if self.current.prev is None:
+            self.message = "Start of playlist reached."
+            return self.current.song
+        self.current = self.current.prev
+        self.message = "Moved to previous song."
+        return self.current.song
