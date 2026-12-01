@@ -136,7 +136,17 @@ class Song:
 
             self.message = "Song removed successfully."
             return True
-
+        
+        def search_song(self, title):
+            found =[]
+            node = self.head
+            while node is not None:
+                if node.song.title.lower() == title.lower():
+                    found.append(node.song)
+                node = node.next
+            self.message = f"Found {len(found)} song(s) with title '{title}'."
+            return found
+        
         def current_song(self):
             if self.current is None:
                 self.message = "Playlist is empty."
@@ -289,3 +299,13 @@ class DoubleLinkedPlaylist:
     
         self.message = "Song removed successfully."
         return True
+
+    def search_song(self, title):
+        found = []
+        node = self.head
+        while node is not None:
+            if node.song.title.lower() == title.lower():
+                found.append(node.song)
+            node = node.next
+        self.message = f"Found {len(found)} song(s) with title '{title}'."
+        return found
