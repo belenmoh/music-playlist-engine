@@ -45,3 +45,40 @@ assert singly.current_song() is song_c
 assert singly.tail.next is None
 
 print("SinglyLinkedPlaylist tests passed.")
+
+# testing doubly linked playlist
+print("\nTesting DoublyLinkedPlaylist")
+
+doubly = DoublyLinkedPlaylist()
+assert doubly.current_song() is None
+assert doubly.add_song(song_a)
+assert doubly.add_song(song_b)
+assert doubly.add_song(song_c)
+
+assert doubly.display_playlist() == [song_a, song_b, song_c]
+assert doubly.total_duration() == 620
+assert doubly.head.prev is None
+assert doubly.tail.next is None
+
+assert doubly.next_song() is song_b
+assert doubly.previous_song() is song_a
+assert doubly.previous_song is song_a # should stay at the first song
+
+assert doubly.insert_song(1, extra_song)
+assert doubly.remove_song(4)
+
+doubly = DoublyLinkedPlaylist()
+doubly.add_song(song_a)
+doubly.add_song(song_b)
+doubly.add_song(song_c)
+doubly.next_song()
+doubly.remove_song(2)
+assert doubly.current_song() is song_c
+assert doubly.total_duration() == 380
+doubly.reverse_playlist()
+assert doubly.display_playlist() == [song_c, song_a]
+assert doubly.current_song() is song_c
+assert doubly.head.prev is None
+assert doubly.tail.next is None
+
+print("DoublyLinkedPlaylist tests passed.")
