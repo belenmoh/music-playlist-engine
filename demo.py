@@ -40,7 +40,7 @@ print("\nDoubly: next song is", doubly.next_song())
 print("Doubly: previous song is", doubly.previous_song())
 
 # Circular singly linked playlist
-circular = CircularSinglyLinkedPlaylist()
+circular = CircularLinkedPlaylist()
 circular.add_song(song_a)
 circular.add_song(song_b)
 circular.add_song(song_c)
