@@ -82,3 +82,42 @@ assert doubly.head.prev is None
 assert doubly.tail.next is None
 
 print("DoublyLinkedPlaylist tests passed.")
+
+# testing circular linked playlist
+print("\nTesting CircularLinkedPlaylist")
+
+circular = CircularLinkedPlaylist()
+assert circular.current_song() is None
+assert circular.add_song(song_a)
+assert circular.add_song(song_b)
+assert circular.add_song(song_c)
+
+assert circular.display_playlist() == [song_a, song_b, song_c]
+assert circular.total_duration() == 620
+assert circular.tail.next is circular.head
+
+assert circular.next_song() is song_b
+assert circular.next_song() is song_c
+assert circular.next_song() is song_a # should loop back
+
+assert circular.insert_song(1, extra_song)
+assert circular.remove_song(4)
+
+circular.next_song()
+assert circular.remove_song(2)
+assert circular.current_song() is song_c
+assert circular.total_duration() == 380
+
+circular.reverse_playlist()
+assert circular.display_playlist() == [song_c, song_a]
+assert circular.current_song() is song_c
+assert circular.tail.next is circular.head
+
+node = circular.head
+node = node.next
+node = node.next
+assert node is circular.head
+
+print("CircularLinkedPlaylist tests passed.")
+
+print("\nAll tests passed successfully.")
