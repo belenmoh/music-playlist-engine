@@ -355,9 +355,10 @@ class DoublyLinkedPlaylist:
     def reverse_playlist(self):
         node = self.head
         while node is not None:
-            node.prev = node.next
+            temp = node.next
             node.next = node.prev
-            node.prev = node.next
+            node.prev = temp
+            node = node.prev
             
         old_head = self.head
         self.head = self.tail
