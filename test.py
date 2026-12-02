@@ -8,3 +8,40 @@ from playlist import (
 song_a = Song(1, "A", "Artist One", "Album One", 180)
 song_b = Song(2, "B", "Artist Two", "Album Two", 240)
 song_c = Song(3, "C", "Artist Three", "Album Three", 200)
+
+# testing singly linked playlist
+print("Testing SinglyLinkedPlaylist")
+
+singly = SinglyLinkedPlaylist()
+assert singly.current_song() is None
+assert singly.add_song(song_a)
+assert singly.add_song(song_b)
+assert singly.add_song(song_c)
+
+assert singly.display_playlist() == [song_a, song_b, song_c]
+assert singly.total_duration() == 620
+assert singly.search_song("b") == [song_b]
+
+extra_song = Song(4, "D", "Artist D", "Album D", 60)
+assert singly.insert_song(2, extra_song)
+assert singly.remove_song(4)
+
+assert singly.next_song() is song_b
+assert singly.next_song() is song_c
+assert singly.next_song() is song_c # should stay at the last song
+
+# let's start with new playlist again
+singly = SinglyLinkedPlaylist()
+singly.add_song(song_a)
+singly.add_song(song_b)
+singly.add_song(song_c)
+singly.next_song()
+assert singly.remove_song(2)
+assert singly.current_song() is song_c
+assert singly.total_duration() == 380
+singly.reverse_playlist()
+assert singly.display_playlist() == [song_c, song_a]
+assert singly.current_song() is song_c
+assert singly.tail.next is None
+
+print("SinglyLinkedPlaylist tests passed.")
